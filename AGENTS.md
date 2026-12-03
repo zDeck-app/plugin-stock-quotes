@@ -19,5 +19,6 @@ Tests must use first-party mocked responses, never quote-provider calls or API
 keys. Retain bounded requests, fixed HTTPS origin, honest timestamps and the
 unofficial-provider/market-data-rights caveats. Never claim native platform
 parity or live provider verification from offline tests. Keep original copyright
-and licence notices. Planned repository/npm identities are unpublished until
-ownership and publication are separately verified.
+and licence notices. The user confirms ownership of npm scope `@zdeck` and
+GitHub organization `zDeck-app`. The repository URL is planned and the npm package
+is unpublished; do not imply availability.

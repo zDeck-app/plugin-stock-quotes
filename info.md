@@ -7,8 +7,8 @@ there is no background polling. Provider timestamps may be old or delayed;
 pre-market and after-hours prices are not displayed. Not investment advice.
 
 Version 0.1.1 is a local unsigned standalone package, not a published npm release
-or signed registry release. The npm name @zdeck-app/plugin-stock-quotes is
-provisional and npm ownership is unverified;
+or signed registry release. The npm name is @zdeck/plugin-stock-quotes. The user
+confirms ownership of npm scope @zdeck and GitHub organization zDeck-app;
 https://github.com/zDeck-app/plugin-stock-quotes is a planned repository URL.
 The npm wrapper carries prebuilt dist/stock-quotes.zdx; installing the wrapper
 does not install, trust or enable a zDeck plugin.

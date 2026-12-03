@@ -71,6 +71,7 @@ test('independent deterministic archive and prebuilt npm wrapper preserve the ho
     assert.equal(manifest.version, '0.1.1');
     assert.equal(manifest.protocolVersion, 1);
     const metadata = json(files['package.json']);
+    assert.equal(metadata.name, '@zdeck/plugin-stock-quotes');
     assert.equal(metadata.version, manifest.version);
     assert.deepEqual(metadata.dependencies, { '@zdeck/plugin-sdk': '0.1.0' });
     assert.equal(metadata.scripts, undefined);
@@ -99,7 +100,7 @@ test('independent deterministic archive and prebuilt npm wrapper preserve the ho
     assert.deepEqual(wrapper.get('package/dist/stock-quotes.zdx'), archive);
     assert.deepEqual(wrapper.get('package/info.md'), await readFile(join(repo, 'info.md')));
     const npm = json(wrapper.get('package/package.json'));
-    assert.equal(npm.name, '@zdeck-app/plugin-stock-quotes');
+    assert.equal(npm.name, '@zdeck/plugin-stock-quotes');
     assert.equal(npm.version, manifest.version);
     assert.ok(npm.keywords.includes('zdeck-plugin'));
     for (const key of ['dependencies', 'optionalDependencies', 'peerDependencies', 'bundledDependencies']) assert.equal(npm[key], undefined);
