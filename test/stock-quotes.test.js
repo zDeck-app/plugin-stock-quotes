@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Readable, Writable } from 'node:stream';
-import { PluginError, serve, validateManifest } from '../../../packages/plugin-sdk/index.js';
+import { PluginError, serve, validateManifest } from '../vendor/plugin-sdk/index.js';
 import { createStockQuotes } from '../stock-quotes.js';
 
 const TIME = 1_795_000_000_000;
@@ -40,6 +40,7 @@ test('quotes use a fixed HTTPS origin, source timestamps, currency and prior-clo
   assert.equal(first.changes[0].observation.value, 10);
   assert.equal(first.changes[0].observation.unit, '%');
   assert.ok(calls.every(({ url, init }) => new URL(url).origin === 'https://query1.finance.yahoo.com' && init.redirect === 'error' && init.signal));
+  assert.ok(calls.every(({ init }) => init.headers['User-Agent'] === `zDeck Stock Quotes/${plugin.manifest.version}`));
   first.prices[0].observation.value = 0;
   assert.equal((await plugin.execute('refresh', {})).prices[0].observation.value, 110);
   assert.equal(calls.length, 5);

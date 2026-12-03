@@ -65,30 +65,47 @@ plugins generally.
   makes no representation that Yahoo authorizes this API or commercial redistribution.
   Not affiliated with Yahoo; not investment advice.
 
-## Build and verification
+## Standalone build and verification
 
-From the zDeck repository root:
+Version **0.1.1** is a local unsigned standalone extraction, distinct from the
+historical 0.1.0 artifact. Neither the historical archive nor its release record
+is replaced or signed here. The npm name `@zdeck-app/plugin-stock-quotes` is
+provisional and unpublished; organization creation does not verify npm ownership.
+https://github.com/zDeck-app/plugin-stock-quotes is a planned repository URL.
+
+From this repository, using Node.js 22.18.0 or newer:
 
 ```sh
-npm run plugin:test:stock-quotes
+npm install --ignore-scripts --no-audit --no-fund
+npm test
 npm run build
-npm run plugin:zdx:stock-quotes
+npm pack --ignore-scripts
 ```
 
-Output: `dist/plugins/stock-quotes.zdx` and the complete
-`dist/plugins/stock-quotes/` folder. Package **after** a frontend build, which can
-clear `dist`. Recipients do not run npm or install dependencies. Packaging does
-not install, trust, enable, sign or publish anything.
+The only development dependency is pinned `fflate@0.8.3`. No app checkout or
+frontend build is needed. Output is `dist/stock-quotes.zdx`, a self-contained
+archive with regular SDK files, not symlinks. The four unmodified SDK source
+files live in `vendor/plugin-sdk`; see `NOTICE` for provenance and hashes. The
+SDK declares 0.1.0 but contains unpublished settings/values extensions; do not
+replace it with the published SDK of that version. There are no plugin assets
+to copy beyond the runtime files, documentation and licence notices.
 
-The registry entry is **in development**, not install-enabled. A maintainer must
-publish an immutable source commit/archive, supply an authorized external signing
-key, verify the signed record, and complete native release QA before exposing a
-registry Install link. No key is generated or searched for here.
+The npm wrapper contains the prebuilt archive, `info.md`, `LICENSE`, and npm's
+automatically included README/package metadata. It has no runtime dependencies,
+file dependencies, lifecycle hooks or install-time scripts; `build` and `test`
+are explicit developer commands only. Installing the wrapper does not install a
+plugin into zDeck. Archive recipients do not run npm or install dependencies.
+Packaging does not install, trust, enable, sign or publish anything.
 
-Implementation uses only portable Node APIs on Windows, macOS and Linux. Automated
-fake-response tests cover parsing, bounds, failures, caching, stable restart
-bindings and stdio. They run in the three-OS CI matrix; adding the job is **not**
-evidence it has passed there. Local live AAPL/MSFT reads through the packaged plugin and isolated unsigned
-`.zdx` validation/disabled installation through the Rust host passed during
-development; signed installation, native settings persistence and actual
-Windows/macOS/Linux webview/phone rendering remain release verification gaps.
+Offline first-party mocked tests cover parsing, bounds, failures, caching,
+stable restart bindings and stdio. Isolated packaging checks cover identity,
+versions, deterministic ZIP bytes, unsafe paths/links, exact SDK hashes and
+resolution, packaged offline describe, and npm tarball contents/lack of hooks.
+No test contacts Yahoo or requires API keys. These checks do **not** establish
+native installation, OS credential-store persistence, webview/phone rendering,
+Windows/macOS/Linux parity, market-data availability or redistribution rights.
+No live provider or native host verification is claimed for this extraction.
+
+Registry/publication work remains separate: review an immutable source/archive,
+verify npm ownership, complete platform QA, and have an authorized maintainer
+sign and publish a new release. No key is generated or searched for here.

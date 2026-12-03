@@ -1,6 +1,6 @@
 {
   "id": "stock-quotes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "protocolVersion": 1,
   "settings": {
     "tickers": { "type": "text", "label": "Tickers (1–10, comma-separated; e.g. AAPL, MSFT; blank = AAPL)" }

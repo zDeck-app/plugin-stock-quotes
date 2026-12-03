@@ -1,10 +1,17 @@
 {
-  "name": "@zdeck/plugin-stock-quotes",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@zdeck-app/plugin-stock-quotes",
+  "version": "0.1.1",
+  "description": "Manually refreshed stock prices and daily changes for zDeck; prebuilt plugin archive",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=22.18.0" },
-  "dependencies": { "@zdeck/plugin-sdk": "file:../../packages/plugin-sdk" },
-  "scripts": { "start": "node main.js", "test": "node --test test/*.test.js" }
+  "keywords": ["zdeck-plugin", "stock-quotes"],
+  "repository": { "type": "git", "url": "https://github.com/zDeck-app/plugin-stock-quotes" },
+  "publishConfig": { "access": "public" },
+  "files": ["dist/stock-quotes.zdx", "info.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/package.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": { "fflate": "0.8.3" }
 }

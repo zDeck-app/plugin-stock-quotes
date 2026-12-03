@@ -53,7 +53,7 @@ export function createStockQuotes({ fetch: doFetch = globalThis.fetch, PluginErr
     try {
       // shortcut: Yahoo's no-key chart API is unofficial; replace if access or terms change.
       const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=1d`;
-      const response = await doFetch(url, { signal, redirect: 'error', headers: { 'User-Agent': 'zDeck Stock Quotes/0.1.0', Accept: 'application/json' } });
+      const response = await doFetch(url, { signal, redirect: 'error', headers: { 'User-Agent': `zDeck Stock Quotes/${manifest.version}`, Accept: 'application/json' } });
       if (!response.ok) return unavailable(response.status === 429 ? 'Rate limited — wait before refreshing.'
         : response.status === 404 ? 'Ticker not found — check its Yahoo Finance symbol.' : 'Quote service unavailable — try later.');
       const data = await readJson(response);
