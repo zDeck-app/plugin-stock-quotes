@@ -20,5 +20,6 @@ keys. Retain bounded requests, fixed HTTPS origin, honest timestamps and the
 unofficial-provider/market-data-rights caveats. Never claim native platform
 parity or live provider verification from offline tests. Keep original copyright
 and licence notices. The user confirms ownership of npm scope `@zdeck` and
-GitHub organization `zDeck-app`. The repository URL is planned and the npm package
-is unpublished; do not imply availability.
+GitHub organization `zDeck-app`. Source: https://github.com/zDeck-app/plugin-stock-quotes
+(branch `dev`). The npm wrapper is unsigned: do not imply a signed release, or
+an installation or live-operation guarantee it does not have.

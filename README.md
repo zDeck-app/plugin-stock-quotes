@@ -67,12 +67,12 @@ plugins generally.
 
 ## Standalone build and verification
 
-Version **0.1.1** is a local unsigned standalone extraction, distinct from the
+Version **0.1.1** is an unsigned standalone extraction, distinct from the
 historical 0.1.0 artifact. Neither the historical archive nor its release record
-is replaced or signed here. The npm name `@zdeck/plugin-stock-quotes` is
-unpublished. The user confirms ownership of npm scope `@zdeck` and GitHub
-organization `zDeck-app`.
-https://github.com/zDeck-app/plugin-stock-quotes is a planned repository URL.
+is replaced or signed here. Source: https://github.com/zDeck-app/plugin-stock-quotes
+(branch `dev`). `@zdeck/plugin-stock-quotes` is distributed as an unsigned npm
+wrapper around this prebuilt archive; this package is not signed, and no
+publication outcome is claimed here.
 
 From this repository, using Node.js 22.18.0 or newer:
 

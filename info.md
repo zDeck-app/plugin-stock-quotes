@@ -6,12 +6,11 @@ Yahoo symbols. Quotes are manually refreshed snapshots, cached for 30 seconds;
 there is no background polling. Provider timestamps may be old or delayed;
 pre-market and after-hours prices are not displayed. Not investment advice.
 
-Version 0.1.1 is a local unsigned standalone package, not a published npm release
-or signed registry release. The npm name is @zdeck/plugin-stock-quotes. The user
-confirms ownership of npm scope @zdeck and GitHub organization zDeck-app;
-https://github.com/zDeck-app/plugin-stock-quotes is a planned repository URL.
-The npm wrapper carries prebuilt dist/stock-quotes.zdx; installing the wrapper
-does not install, trust or enable a zDeck plugin.
+Version 0.1.1 is an unsigned standalone package, not a signed registry release;
+no publication outcome is claimed here. Source: https://github.com/zDeck-app/plugin-stock-quotes
+(branch dev); npm name @zdeck/plugin-stock-quotes. The npm wrapper carries
+prebuilt dist/stock-quotes.zdx; installing the wrapper does not install, trust
+or enable a zDeck plugin.
 
 Requires Node.js 22.18.0 or newer and a compatible zDeck desktop host supporting
 plugin settings and read-only values. The archive bundles the exact extended
